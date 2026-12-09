@@ -1,0 +1,30 @@
+# 按需复制为 config.toml。发布包的实物接入步骤见「使用说明.md」。
+source = "demo"           # demo / usb / http / video
+model_mode = "demo"       # demo / api
+actuator = "sim"          # sim / http / qtsteam
+desk_id = "desk-1"        # 更换桌面或机位后换一个名称
+usb_index = 0
+snapshot_url = "http://192.168.4.1/snapshot"
+video_path = ""
+actuator_url = "http://192.168.4.1"
+qtsteam_port = ""         # 仅 qtsteam 模式使用，例如 COM11
+model_url = "https://api.deepseek.com/chat/completions"
+model_name = "deepseek-flash"
+# 密钥与设备令牌从 DEEPSEEK_API_KEY、REFIND_ACTUATOR_TOKEN 环境变量读取
+capture_interval = 0.25
+stable_s = 0.6
+camera_timeout = 3.0
+# HTTP 相机安装倒置时用 180；网页与模型输入同时旋转，镜像另行配置。
+camera_rotation = 0
+# 以缩小画幅中的连续变化像素判断移动；小转接头占画面太小时可调低比例再实测。
+motion_pixel_delta = 18
+motion_min_fraction = 0.00045
+# --yahboom 每2秒采样，并忽略画面内容、抖动和曝光变化。
+# 其他源默认仍作内容变化检测；断流/过期/控制意图变化的检查独立保留。
+ignore_scene_changes = false
+model_min_interval = 1.2
+model_timeout = 18.0
+query_wait = 22.0
+frame_max_age = 3.0
+data_dir = "data"
+port = 8765

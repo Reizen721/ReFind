@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f4ee">
+  <title>ReFind · 桌面寻物工作台</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js?v=20261128-ignore-scene" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-desk" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM8 21h8m-4-3v3M7 10h4m-4 3h2"/></symbol>
+    <symbol id="i-items" viewBox="0 0 24 24"><path d="M3 4h7v7H3zm11 0h7v7h-7zM3 15h7v6H3zm11 0h7v6h-7z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6L3 9m0-5v5h5m4-2v6l4 2"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 6h7m5 0h6M3 12h2m5 0h11M3 18h10m5 0h3"/><circle cx="12.5" cy="6" r="2.5"/><circle cx="7.5" cy="12" r="2.5"/><circle cx="15.5" cy="18" r="2.5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M2.5 7h5l2-3h5l2 3h5v13h-19z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4m-9-6h-2v4h4v-4z"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m4 20 5-15 10 4-15 11zM9 5l1 9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 11A8.5 8.5 0 1 0 19 17M21 4v7h-7"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16h18M8 3v18m8-18v18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l3-6 5 13 3-7h5"/></symbol>
+    <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m6 7 12 10-6 5V2l6 5L6 17"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳至主内容</a>
+  <aside class="rail">
+    <a class="brand" href="#desk" aria-label="ReFind 工作台"><span class="brandmark" aria-hidden="true"><i></i></span><b>ReFind<span>.</span></b></a>
+    <div class="brand-desc">AI 桌面寻物机器人</div>
+    <nav aria-label="主导航">
+      <a href="#desk" data-nav="desk"><svg><use href="#i-desk"/></svg>寻物工作台</a>
+      <a href="#items" data-nav="items"><svg><use href="#i-items"/></svg>物品档案</a>
+      <a href="#history" data-nav="history"><svg><use href="#i-history"/></svg>观察记录</a>
+      <a href="#calibration" data-nav="calibration"><svg><use href="#i-tune"/></svg>设备标定</a>
+      <a href="/control"><svg aria-hidden="true"><use href="#i-focus"/></svg>六组环扫寻物</a>
+      <a href="/demo"><svg aria-hidden="true"><use href="#i-search"/></svg>纸巾绕障演示</a>
+      <a href="/bluetooth"><svg aria-hidden="true"><use href="#i-bluetooth"/></svg>蓝牙调试</a>
+      <a href="/ipad"><svg aria-hidden="true"><use href="#i-grid"/></svg>iPad 控制台</a>
+    </nav>
+    <div class="rail-foot">
+      <h2>设备状态</h2>
+      <div class="device"><svg><use href="#i-camera"/></svg><span>摄像头</span><strong id="cam-state">连接中</strong></div>
+      <div class="device"><svg><use href="#i-cpu"/></svg><span>识别模型</span><strong id="model-state">连接中</strong></div>
+      <div class="device"><svg><use href="#i-pointer"/></svg><span id="actuator-label">指针控制</span><strong id="servo-state">连接中</strong></div>
+      <div id="distance-readout" class="device" hidden><svg><use href="#i-wave"/></svg><span>前方距离</span><strong id="distance-value"></strong></div>
+    </div>
+  </aside>
+  <main id="main">
+    <header class="page-head">
+      <div><div class="breadcrumb"><span class="crumb-dot"></span>ReFind 工作空间 <span>/</span> <span id="crumb">桌面观察</span></div>
+        <h1 id="view-title">寻物工作台</h1></div>
+      <div class="head-meta"><span id="run-badge" class="badge neutral">连接中</span><time id="clock" class="mono"></time></div>
+    </header>
+    <p id="connection-notice" class="notice" role="status" hidden></p>
+    <section id="page-desk" data-page="desk" aria-label="寻物工作台">
+      <div class="workspace">
+        <article class="panel camera-panel">
+          <div class="panel-head"><h2><svg><use href="#i-focus"/></svg>桌面观察</h2><button class="quiet small" id="overlay-toggle" aria-pressed="true"><svg><use href="#i-grid"/></svg>区域线</button></div>
+          <div class="camera-stage" id="desk-stage"><div class="frame-plane"><img class="live-img" alt="当前桌面采集画面"><svg class="geometry" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="empty-camera"><svg><use href="#i-camera"/></svg><span>等待桌面画面</span></div><div class="feed-chip"><i></i><span id="source-tag">等待图像源</span></div></div>
+          <div class="camera-meta"><span><i id="scene-dot"></i><strong id="stability">等待观察</strong></span><span class="mono" id="frame-label">FRAME —</span></div>
+          <div class="camera-meta" id="qtsteam-feedback" hidden><span><strong id="qtsteam-lock"></strong></span><span><strong id="qtsteam-ultrasonic"></strong></span></div>
+          <div class="camera-meta" id="qtsteam-peripheral-feedback" hidden><span><strong id="qtsteam-light"></strong></span><span><strong id="qtsteam-speaker"></strong></span></div>
+          <div class="camera-meta" id="camera-probe" hidden><button class="secondary small" type="button" id="camera-recognize" disabled>识别当前帧</button><span id="camera-recognition-result" role="status"></span></div>
+          <details class="snapshot-analysis" id="camera-snapshot" hidden>
+            <summary>单张图片分析</summary>
+            <div class="snapshot-analysis-content">
+              <p class="help" id="snapshot-analysis-help">按图片时间查看，不用于实时位置确认。分析的是最近成功采集的冻结图片。</p>
+              <p class="help" id="snapshot-availability">等待可用图片。</p>
+              <button class="secondary small" type="button" id="camera-analyze-snapshot" aria-describedby="snapshot-analysis-help snapshot-availability" disabled>分析最近一张图片</button>
+              <p class="snapshot-analysis-result" id="snapshot-analysis-result" role="status"></p>
+              <img id="snapshot-analysis-img" width="320" alt="本次单张分析使用的冻结相机图片" hidden>
+            </div>
+          </details>
+        </article>
+        <div class="query-column">
+          <article class="panel ask">
+            <div class="panel-head"><h2><svg><use href="#i-search"/></svg>寻找物品</h2></div>
+            <form id="ask-form"><label for="question">想找什么？</label>
+              <textarea id="question" name="question" rows="2" maxlength="300" placeholder="接显示器的那个转接头呢？" required></textarea>
+              <div class="ask-actions"><button class="quiet small" id="dictate" type="button" hidden>语音输入</button><button class="primary" id="ask-button" type="submit">开始查找 <svg><use href="#i-arrow"/></svg></button></div>
+            </form>
+            <div class="shortcuts" id="shortcuts"></div>
+          </article>
+          <article class="panel result-card" aria-live="polite" aria-atomic="false">
+            <div class="panel-head"><h2><svg><use href="#i-pointer"/></svg>寻物结果</h2><span id="result-state" class="badge neutral">待查询</span></div>
+            <div id="result-body" class="result-content"><p class="muted">输入物品名称或登记过的别名，即可查看位置和证据。</p></div>
+          </article>
+        </div>
+      </div>
+      <article class="panel recent-panel"><div class="panel-head"><h2><svg><use href="#i-history"/></svg>最近观察</h2><a class="text-link" href="#history">全部记录 <svg><use href="#i-arrow"/></svg></a></div><div id="recent-list"></div></article>
+      <details class="panel demo-panel" id="demo-panel" hidden><summary>模拟桌面控制 <span>移动 / 遮挡</span></summary><div class="inner">
+        <p class="help">选择物品在合成画面中的摆放位置，观察识别与记忆如何更新。</p>
+        <form id="demo-form"><div id="demo-items" class="demo-items"></div><button class="secondary" type="submit">应用摆放</button></form>
+      </div></details>
+    </section>
+    <section id="page-items" data-page="items" hidden>
+      <div class="subhead"><p id="item-count">已登记 — / 5 件物品</p><button class="primary" id="register-open"><svg><use href="#i-plus"/></svg>登记物品</button></div>
+      <div id="item-grid" class="item-grid"></div>
+    </section>
+    <section id="page-history" data-page="history" hidden>
+      <article class="panel"><div class="panel-head"><h2><svg><use href="#i-clock"/></svg>观察时间线</h2><button class="quiet small" id="history-refresh"><svg><use href="#i-refresh"/></svg>刷新</button></div><div id="history-list"></div></article>
+    </section>
+    <section id="page-calibration" data-page="calibration" hidden>
+      <div class="cal-grid"><article class="panel"><div class="panel-head"><h2><svg><use href="#i-focus"/></svg>扇区预览</h2><span class="badge neutral" id="cal-version">标定 —</span></div>
+        <div class="camera-stage" id="cal-stage"><div class="frame-plane"><img class="live-img" alt="带扇区标定线的当前画面"><svg class="geometry" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="empty-camera"><svg><use href="#i-camera"/></svg><span>等待桌面画面</span></div></div>
+        <div class="inner"><p class="help">点击画面设置指针轴心。两条射线划分左、中、右区，阴影框标记指针活动范围。</p><p class="help" id="cal-source"></p></div>
+      </article>
+      <article class="panel"><div class="panel-head"><h2><svg><use href="#i-tune"/></svg>相机与指针</h2></div><form id="cal-form" class="inner">
+        <fieldset><legend>轴心坐标 <small>画面比例 0–1</small></legend><div class="field-pair"><label>横向 X<input name="origin_x" type="number" min="0" max="1" step="any" required></label><label>纵向 Y<input name="origin_y" type="number" min="0" max="1" step="any" required></label></div></fieldset>
+        <fieldset><legend>扇区边界 <small>向上为 0°，顺时针为正</small></legend><div class="field-pair"><label>左边界 °<input name="left_deg" type="number" min="-89" max="89" step="any" required></label><label>右边界 °<input name="right_deg" type="number" min="-89" max="89" step="any" required></label></div></fieldset>
+        <fieldset><legend>舵机角度 <small>按实物行程填写</small></legend><div class="field-pair" id="angle-fields"></div></fieldset>
+        <fieldset><legend><label class="check-label"><input name="use_mask" type="checkbox">排除指针活动区域</label></legend><div class="field-pair" id="mask-fields"></div></fieldset>
+        <button class="primary" type="submit">保存标定</button>
+      </form></article></div>
+      <article class="panel test-panel"><div class="panel-head"><h2><svg><use href="#i-pointer"/></svg>试指已保存的角度</h2><span class="badge neutral" id="test-mode">等待设备</span></div><div class="inner button-row" id="test-directions"></div></article>
+    </section>
+    <div id="toast" role="status" class="toast" hidden></div>
+  </main>
+  <dialog id="register-dialog"><div class="dialog-head"><h2>登记新物品</h2><button class="icon-button" data-close="register-dialog" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></div>
+    <form id="register-form"><label>物品名称<input name="name" maxlength="80" placeholder="例如：银色转接头" required></label><label>别名<input name="aliases" maxlength="240" placeholder="多个别名用逗号分隔"></label><label>外观描述<textarea name="description" maxlength="600" rows="2" placeholder="例如：银色金属外壳，短黑线，接口有蓝色标记"></textarea></label>
+      <fieldset><legend>参考照片 <small id="photo-count">0 / 5</small></legend><p class="help">从不同朝向拍摄，尽量让物品占满画面。建议登记 5 张清晰照片。</p>
+        <div class="button-row"><label class="secondary file-control">选择照片<input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" multiple></label><button type="button" class="secondary" id="capture-photo"><svg><use href="#i-camera"/></svg>从相机截取</button></div>
+        <div id="crop-box" hidden><p class="help">在照片中拖出物品范围，然后加入参考照片。</p><canvas id="crop-canvas"></canvas><div class="button-row"><button type="button" class="secondary" id="crop-add">加入照片</button><button type="button" class="quiet" id="crop-cancel">取消</button></div></div>
+        <div id="photo-previews" class="photo-previews"></div>
+      </fieldset>
+      <p id="register-error" class="form-error" role="alert"></p><button class="primary" type="submit">保存物品档案</button>
+    </form>
+  </dialog>
+  <dialog id="evidence-dialog"><div class="dialog-head"><h2>观察证据</h2><button class="icon-button" data-close="evidence-dialog" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></div><img id="evidence-img" alt="拍摄时的桌面证据原图"><p id="evidence-caption" class="help"></p></dialog>
+</body></html>

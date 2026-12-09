@@ -1,0 +1,22 @@
+.demo-page main { width:min(1220px,100%); margin:0 auto; padding:clamp(20px,4vw,54px); }
+.demo-page h1 { margin:0; font-size:clamp(28px,4vw,45px); line-height:1.25; letter-spacing:-.035em; }
+.demo-page .intro { color:var(--sub); margin:10px 0 28px; }
+.demo-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr); gap:clamp(20px,4vw,50px); align-items:start; }
+.demo-page figure { margin:0; }
+.demo-page .camera { width:100%; aspect-ratio:4/3; display:grid; place-items:center; background:var(--deep); color:white; overflow:hidden; border-radius:8px; }
+.demo-page .camera img { width:100%; height:100%; object-fit:contain; }
+.demo-page figcaption,.demo-page .actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.demo-page figcaption { padding:12px 0; justify-content:space-between; color:var(--sub); font-variant-numeric:tabular-nums; }
+.demo-controls section { border-top:1px solid var(--line); padding:16px 0 22px; }
+.demo-controls h2 { font-size:21px; margin:0 0 8px; }
+.demo-controls p { margin:8px 0; }
+.demo-controls p:empty { display:none; }
+.demo-controls .actions { margin-top:10px; }
+.demo-page button { min-height:44px; }
+.demo-page .confirm { display:flex; align-items:flex-start; gap:9px; color:var(--sub); margin:14px 0; }
+.demo-page .confirm input { flex:none; width:18px; height:18px; margin-top:3px; }
+.demo-page ol { padding-inline-start:1.6em; color:var(--sub); line-height:1.9; }
+.demo-page li[aria-current="step"] { color:var(--green); font-weight:700; }
+.demo-page #error { color:var(--orange); }
+.demo-page [hidden] { display:none; }
+@media (max-width:760px) { .demo-layout { grid-template-columns:1fr; } .demo-page .camera { max-height:42vh; } }

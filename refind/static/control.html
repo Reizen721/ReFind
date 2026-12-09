@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4ef">
+  <meta name="refind-control" content="2">
+  <title>ReFind · 六组环扫寻物</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/control.css?v=scan-home-1">
+  <link rel="stylesheet" href="/static/ipad-surface.css">
+  <script src="/static/ipad-surface.js?v=release-rc1" defer></script>
+  <link rel="stylesheet" href="/static/ipad-workbench.css?v=rc1">
+  <script src="/static/i18n.js?v=rc1" defer></script>
+  <script src="/static/control.js?v=release-rc1" defer></script>
+</head>
+<body class="control-page">
+  <a class="skip" href="#control-main">跳至主内容</a>
+  <header class="control-header">
+    <a class="brand" href="/control"><span class="brandmark" aria-hidden="true"><i></i></span><b>ReFind<span>.</span></b></a>
+    <nav aria-label="工作台导航"><a href="/control" aria-current="page">寻物工作台</a><a href="/demo">场景演示</a><a href="/workspace#items" data-local-only hidden>物品档案</a><a href="/bluetooth" data-local-only hidden>设备调试</a></nav>
+    <button class="stop-button" type="button" id="stop-top">停车</button>
+  </header>
+  <main id="control-main">
+    <div class="control-title"><div><h1 id="view-title">六组环扫寻物</h1><p id="view-description">先观察车头前方，再逐组左转寻找。对准目标后前进，前方达到 15 cm 时停车。</p></div><span class="badge neutral" id="connection-state">正在连接工作台</span></div>
+    <nav class="work-views" aria-label="工作区">
+      <a href="#search" data-view-link="search" aria-current="page">自动寻物</a>
+      <a href="#surface-title" data-view-link="map">桌面地图</a>
+      <a href="#drive-title" data-view-link="tools">手动与标定</a>
+    </nav>
+    <dl class="device-strip" aria-label="设备状态">
+      <div><dt>机器人</dt><dd id="summary-robot">读取中</dd></div>
+      <div><dt>车载相机</dt><dd id="summary-camera">读取中</dd></div>
+      <div><dt>前方测距</dt><dd id="summary-range">—</dd></div>
+    </dl>
+    <p id="page-message" class="page-message" role="status" aria-live="polite"></p>
+
+    <div class="search-home" data-views="search" id="search">
+      <div class="panel search-controls">
+        <form id="observe-form" class="control-form">
+          <label for="target-text" class="target-label">要找什么物品？</label>
+          <textarea id="target-text" rows="2" maxlength="500" placeholder="例如：白色圆角耳机盒" aria-describedby="photo-hint"></textarea>
+          <p class="field-hint" id="photo-hint">可填写描述、上传参考图，或同时使用两者。图片上限 8 MiB。</p>
+          <div class="photo-row"><label class="secondary file-control" for="target-photo">附一张参考图<input id="target-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="quiet" id="clear-photo" type="button" hidden>移除参考图</button><button class="quiet" id="observe-button" type="submit" disabled>仅观察当前画面</button></div>
+          <img id="target-preview" class="target-preview" alt="选中的目标参考图" hidden>
+        </form>
+        <section class="auto-search" aria-labelledby="auto-search-title">
+          <div class="auto-search-heading"><h2 id="auto-search-title">自动寻物</h2><span class="badge neutral" id="auto-search-phase">尚未开始</span></div>
+          <p class="help" id="auto-transport-note">自动任务通过 Windows 蓝牙运行。启动后无需逐步确认，可随时停车。</p>
+          <label class="check-label"><input type="checkbox" id="path-confirmed">我会在旁看护小车，已确认远离桌沿。本次环扫不使用地图限位。</label>
+          <div class="auto-search-actions"><button class="primary" id="start-auto-search" type="button" disabled>开始六组环扫寻物</button><button class="stop-button" id="stop-auto-search" type="button" disabled>停止自动寻物</button></div>
+          <p id="auto-search-status" class="auto-search-status" role="status" aria-live="polite"></p>
+          <p id="auto-search-waiting" class="help" role="status" aria-live="polite" hidden></p>
+          <p id="auto-search-strategy" class="help"></p>
+          <p id="auto-circle-plan" class="help" hidden></p>
+          <p id="auto-cruise-state" class="auto-cruise-state" role="status" aria-live="polite" hidden></p>
+          <p id="auto-search-observation" class="help"></p>
+          <details class="auto-scan-history" aria-labelledby="auto-scan-history-title">
+            <summary id="auto-scan-history-title">寻物观察记录</summary>
+            <p id="auto-chosen-view" class="help">尚未选定观察方向。</p>
+            <p id="auto-return-plan" class="help">先观察初始朝向；找到即确认并前进，不等待转完一圈。</p>
+            <ol id="auto-scan-views"><li class="empty-text">尚无本次观察结果。</li></ol>
+          </details>
+        </section>
+      </div>
+      <section class="control-vision panel" aria-labelledby="camera-title">
+        <div class="panel-head"><h2 id="camera-title">车载视野</h2><span class="badge neutral" id="camera-state">等待首帧</span></div>
+        <div class="control-frame" id="frame-stage">
+          <img id="live-frame" alt="当前摄像头原始方向画面" hidden>
+          <div class="frame-empty" id="frame-empty"><span class="viewfinder" aria-hidden="true"></span><strong id="frame-empty-message">正在等待车载相机</strong><span id="camera-help">收到新帧后会自动显示画面。</span><button class="camera-retry" type="button" id="camera-retry">重新检查</button></div>
+          <div class="frame-center" aria-hidden="true"></div>
+        </div>
+        <div class="control-camera-meta"><span id="frame-metadata">等待读取图片</span><span id="orientation-state">等待方向信息</span></div>
+        <details class="camera-settings"><summary>采样信息</summary><p class="map-help" id="capture-policy">正在读取采样设置。</p></details>
+        <div class="observation-result" aria-live="polite"><strong id="observation-title">还没有本次观察</strong><p id="observation-reason">观察不会启动车轮。结果过期或连接中断后，需要重新观察。</p><p id="observation-meta" class="help"></p><button class="primary confirm-step" id="assist-step" type="button" disabled>确认前方安全，短步前进</button></div>
+
+      </section>
+
+    </div>
+    <section data-views="map" hidden class="panel surface" aria-labelledby="surface-title">
+      <div class="panel-head"><h2 id="surface-title">桌面地图与覆盖寻物</h2><a href="#table-title" id="surface-table">选择或新建桌面</a></div>
+      <details><summary>一 · 两秒直线测速</summary><div class="surface-step">
+        <p>在车头正前方约 30 cm 放好固定反射物，预留停车距离。点击后小车前进两秒，每 0.2 秒测距一次。</p>
+        <button class="secondary" type="button" id="surface-cal">开始两秒测速</button>
+        <p id="surface-speed">当前桌面尚无测速数据。</p>
+        <details id="surface-samples" hidden><summary>查看每次测距与匀速区间</summary><table><thead><tr><th scope="col">运动时间 / s</th><th scope="col">探头距离 / cm</th><th scope="col">区间速度 / cm/s</th><th scope="col">用于测速</th></tr></thead><tbody></tbody></table></details>
+      </div></details>
+      <details><summary>二 · 沿桌边记录四角</summary><div class="surface-step">
+        <p>在第一个桌角留出转身空间，车头朝向下一角。点「记录起点」，用方向键沿边驾驶。每到一个桌角就点一次，回到起点时保存。</p>
+        <div class="surface-actions"><button type="button" class="primary" id="surface-mark" disabled>记录起点</button><span id="surface-edge-info" role="status"></span></div>
+        <div class="surface-actions" id="surface-drive" hidden aria-label="沿边驾驶"><button type="button" class="secondary" id="surface-left">左转</button><button type="button" class="secondary" id="surface-forward">前进</button><button type="button" class="secondary" id="surface-right">右转</button></div>
+        <p id="surface-size"></p>
+        <details id="surface-records" hidden><summary>查看到角记录</summary><ol id="surface-edges"></ol></details>
+      </div></details>
+      <details><summary>三 · 规划路线并寻物</summary><div class="surface-step">
+        <p id="surface-route-note">记录四边并完成测速后，即可按地图寻物。</p>
+        <button class="secondary" id="surface-plan" disabled>预览路线</button>
+        <details><summary>可选 · 用桌面标记校正位置</summary>
+          <p><a href="/api/table-survey/markers" target="_blank" rel="noopener noreferrer">打印本桌定位纸</a>。A4 按 100% 打印，量一下首页横线应为 10 cm。车轴中心对准线中央，车头朝箭头，镜头向前下方拍全四个方块，点击标定。</p>
+          <button type="button" class="secondary" id="surface-floor">标定相机</button>
+          <p>收起首页。按打印坐标将各标记中心贴平，0 到 3 对应四角，所有箭头沿第一条边。内缩留足车身和停车空间，侧面及障碍背面也要能看到标记。相机移动后需重新标定。</p>
+        <button type="button" class="secondary" id="surface-locate">检查当前车位</button>
+        <p role="status" id="surface-position"></p>
+        <label class="check-label"><input type="checkbox" id="surface-use-markers">本次使用标记校正；丢失定位时停车等候</label>
+        </details>
+
+        <label>要找什么<textarea id="surface-target" maxlength="500" rows="2" placeholder="描述物体，或选择参考图"></textarea></label>
+        <label>参考图（可选）<input id="surface-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label class="check-label"><input id="surface-confirm" type="checkbox">已将车轴放在图中起点，车头沿第一条边，转身空间足够</label>
+        <button class="primary" id="surface-run">开始覆盖寻物</button>
+      </div></details>
+      <figure id="surface-figure" hidden><canvas id="surface-map" width="800" height="420" aria-label="矩形桌面、计划路线与估计轨迹" role="img"></canvas><figcaption id="surface-caption"></figcaption></figure>
+      <div class="surface-footer"><div><strong id="surface-phase">等待读取当前桌面</strong><p id="surface-detail" role="status"></p><a id="surface-found" hidden target="_blank" rel="noopener noreferrer">查看找到目标时的照片</a><p id="surface-error" role="alert"></p></div><button class="stop-button" id="surface-stop">停车</button></div>
+    </section>
+    <div class="control-workspace" data-views="map tools" hidden>
+      <section data-views="map" class="control-map panel" aria-labelledby="table-title">
+        <div class="panel-head"><h2 id="table-title">桌面示教参考</h2><button class="quiet" id="reload-map" type="button">重新读取</button></div>
+        <div class="control-form table-fields"><label for="table-select">当前桌面<select id="table-select"><option value="">尚未创建桌面</option></select></label><button class="secondary" id="new-table" type="button">新建桌面</button><label for="table-name">桌面名称<input id="table-name" maxlength="80" placeholder="例如：工作桌 A"></label><button class="secondary" id="save-table" type="button">保存名称与边界</button></div>
+        <div class="map-toolbar"><button class="secondary" id="boundary-mode" type="button" aria-pressed="false">开始标边界</button><button class="quiet" id="undo-point" type="button">撤销点</button><button class="secondary" id="close-boundary" type="button">闭合边界</button><button class="quiet" id="reference-mode" type="button" aria-pressed="true">手选参考点</button></div>
+        <div class="map-canvas"><svg id="table-map" class="geometry" viewBox="0 0 600 400" role="img" aria-label="人工绘制的桌面示意图，没有实时小车位置" tabindex="0"><g id="map-shapes"></g></svg><span class="map-caption">示意图 · 无实时定位</span></div>
+        <p class="map-help" id="map-help">先创建桌面。边界和手选点都不会改变小车位置。</p>
+        <div class="step-reference"><span class="step-reference-mark" aria-hidden="true"></span><span id="step-scale">尚未标定每步距离 · 图上无实物比例</span></div>
+        <div class="checkpoint-form control-form"><label for="checkpoint-label">照片标记名称<input id="checkpoint-label" maxlength="80" placeholder="例如：桌面左前角"></label><label for="checkpoint-kind">标记类型<select id="checkpoint-kind"><option value="view">当前视角</option><option value="boundary_reference">边界参考</option></select></label><button class="secondary" id="save-checkpoint" type="button">保存当前照片标记</button></div>
+        <div id="checkpoints" class="checkpoint-list"><p class="empty-text">还没有照片标记</p></div>
+      </section>
+
+      <section class="control-drive panel" aria-labelledby="drive-title">
+        <div class="panel-head"><h2 id="drive-title">人工短步示教</h2><span class="badge neutral" id="hardware-state">等待硬件反馈</span></div>
+        <div class="drive-inner"><div><p class="help">前后约 0.9 秒，左右约 0.58 秒（16 个转向驱动周期）；实际耗时以固件 STEP 为准，不按指令推算位置。</p><div class="direction-pad"><button class="secondary" data-direction="forward" type="button">前进</button><button class="secondary" data-direction="left" type="button">左转</button><button class="stop-button" id="stop-pad" type="button">停车</button><button class="secondary" data-direction="right" type="button">右转</button><button class="secondary" data-direction="backward" type="button">后退</button></div></div><div class="transport-controls"><p id="transport-description">经 Windows 蓝牙控制</p><p id="sonar-state">超声波：等待读数</p><p id="hardware-sync-state" class="help">软件同步：等待 FW11 同步反馈</p><button class="secondary" id="connect-ipad" type="button" hidden>连接 iPad 蓝牙</button><button class="quiet" id="use-server" type="button" hidden>归还 Windows 控制</button><p class="help" id="bridge-note">浏览器通过 Windows 蓝牙连接 QT2595；没有启用网页蓝牙。</p></div></div>
+      </section>
+
+      <section data-views="tools" class="control-calibration panel" aria-labelledby="calibration-title">
+        <div class="panel-head"><h2 id="calibration-title">速度与转角标定</h2><span class="badge neutral" id="calibration-table">请选择桌面</span></div>
+        <p class="calibration-intro">每张桌面独立保存。距离来自超声波与固定目标的前后差，时间来自固件 STEP；没有编码器或位置反馈。更换桌面不会沿用另一张桌面的结果。</p>
+        <div class="geometry-fields control-form"><label for="wheel-diameter">轮径（mm）<input id="wheel-diameter" type="number" min="20" max="500" step="0.1" value="70"></label><label for="track-width">轮距（mm）<input id="track-width" type="number" min="20" max="1000" step="0.1" value="153"></label><label for="geometry-note">尺寸来源<input id="geometry-note" readonly value="用户实测输入"></label><button class="secondary" type="button" id="save-geometry">保存本桌尺寸</button></div>
+        <div class="calibration-grid">
+          <section class="speed-calibration" aria-labelledby="speed-title">
+            <h3 id="speed-title">直线速度</h3><p class="help">在小车正前方放置固定、平整的反射目标，起始距离至少 50 cm。保持朝向不变，前方留足空间并远离桌沿。</p>
+            <div class="calibration-inputs"><label for="calibration-repetitions">短步次数<input id="calibration-repetitions" type="number" min="2" max="8" step="1" value="3"></label><label for="calibration-samples">每段采样数<input id="calibration-samples" type="number" min="3" max="7" step="1" value="3"></label></div>
+            <label class="check-label calibration-confirm"><input id="calibration-confirmed" type="checkbox">我已确认固定目标在前方至少 50 cm，朝向稳定、路径畅通且远离桌沿</label>
+            <div class="calibration-actions"><button class="primary" id="start-calibration" type="button" disabled>确认条件，开始 3 次短步标定</button><button class="secondary" id="cancel-calibration" type="button">取消速度标定</button></div>
+            <p id="calibration-status" class="calibration-status" role="status" aria-live="polite">未开始，本页不会自动进行标定。</p><progress id="calibration-progress" value="0" max="3" aria-label="速度标定进度"></progress>
+            <div class="calibration-table-scroll"><table class="sample-table"><caption>每步实测记录</caption><thead><tr><th scope="col">步次</th><th scope="col">前距 mm</th><th scope="col">后距 mm</th><th scope="col">位移 mm</th><th scope="col">耗时 ms</th></tr></thead><tbody id="calibration-records"><tr><td colspan="5">当前桌面没有实测样本</td></tr></tbody></table></div>
+            <dl class="calibration-summary"><div><dt>每步平均距离</dt><dd id="mean-step">未标定</dd></div><div><dt>平均速度（含中位停顿）</dt><dd id="effective-speed">未标定</dd></div><div><dt>轮角速度 / 转速</dt><dd id="wheel-speed">未标定</dd></div></dl>
+            <p class="help" id="calibration-source">只显示本桌有效实测结果；未标定时不填入假定速度。</p>
+          </section>
+          <section class="turn-calibration" aria-labelledby="turn-title">
+            <h3 id="turn-title">人工转角确认</h3><p class="help">先放好角度参考并开始记录，再亲自点击上方同方向短步至少两次。量取总角度后保存；不自动转动小车，停车会取消本轮测量。</p>
+            <label for="turn-direction">本次转向<select id="turn-direction"><option value="left">左转</option><option value="right">右转</option></select></label>
+            <label class="check-label calibration-confirm"><input id="turn-confirmed" type="checkbox">已放好可测量角度的参考，并确认转向空间安全</label>
+            <div class="calibration-actions"><button class="secondary" type="button" id="start-turn" disabled>开始人工转角记录</button><button class="quiet" type="button" id="cancel-turn">取消转角记录</button></div>
+            <p id="turn-status" class="calibration-status" role="status" aria-live="polite">尚无正在进行的转角记录</p>
+            <div class="calibration-inputs"><label for="measured-angle">实测总角度（°）<input id="measured-angle" type="number" min="0.1" max="360" step="0.1" placeholder="例如：42"></label><label for="turn-note">测量方法<input id="turn-note" maxlength="300" placeholder="例如：量角器与桌面基准线"></label></div>
+            <button class="secondary" id="confirm-turn" type="button" disabled>保存本方向实测转角</button>
+            <p id="left-turn-result" class="turn-result">左转：尚无人工实测确认</p><p id="right-turn-result" class="turn-result">右转：尚无人工实测确认</p>
+            <p class="help" id="geometry-estimate">几何预计：等待本桌距离标定数据。</p>
+            <label for="desired-angle">想转多少度（仅计算建议）<input id="desired-angle" type="number" min="0.1" max="360" step="0.1" value="90"></label><p id="turn-suggestion" class="turn-suggestion">标定后显示建议短步数，不自动执行。</p>
+          </section>
+        </div>
+      </section>
+      <section data-views="tools" class="control-log panel" aria-labelledby="log-title"><div class="panel-head"><h2 id="log-title">操作记录</h2><span class="help">仅记录动作与回执</span></div><ol id="motion-log"><li class="empty-text">尚无本次操作记录</li></ol></section>
+    </div>
+  </main>
+  <div class="control-bottom"><span id="bottom-state">等待连接</span><button class="stop-button" id="stop-bottom" type="button">停车</button></div>
+</body>
+</html>

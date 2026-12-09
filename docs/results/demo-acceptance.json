@@ -1,0 +1,810 @@
+{
+  "run": "synthetic desktop / local pixel recognition / simulated actuator",
+  "started_at": "2026-11-27T05:46:13.055863+00:00",
+  "seed": 27,
+  "cases": [
+    {
+      "case": "placement-1",
+      "started_at": "2026-11-27T05:46:15.491807+00:00",
+      "queries": [
+        {
+          "text": "我的钥匙在哪里？",
+          "endpoint": "/api/query",
+          "expected": [
+            "current",
+            "keys",
+            "left"
+          ],
+          "http_ms": 79.0,
+          "state": "current",
+          "zone": "left",
+          "item_id": "keys",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "left",
+            "angle": 45.0,
+            "command_id": "sim-1",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认钥匙在左区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/11f6856497eb4572845d68db0e03a821.jpg",
+            "captured_at": "2026-11-27T05:46:16.452808+00:00",
+            "source": "demo",
+            "frame_id": 6,
+            "scene_version": 3,
+            "calibration_version": 1,
+            "sha256": "43d7ee5f70b6f032a27aafcd489195d2aec066edf8d5566fc80b46a508fc5d63",
+            "file": "43d7ee5f70b6f032a27a.jpg"
+          }
+        },
+        {
+          "text": "我的眼镜盒在哪里？",
+          "endpoint": "/api/query",
+          "expected": [
+            "current",
+            "glasses",
+            "center"
+          ],
+          "http_ms": 203.0,
+          "state": "current",
+          "zone": "center",
+          "item_id": "glasses",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "center",
+            "angle": 90.0,
+            "command_id": "sim-2",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认眼镜盒在中区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/11f6856497eb4572845d68db0e03a821.jpg",
+            "captured_at": "2026-11-27T05:46:16.452808+00:00",
+            "source": "demo",
+            "frame_id": 6,
+            "scene_version": 3,
+            "calibration_version": 1,
+            "sha256": "43d7ee5f70b6f032a27aafcd489195d2aec066edf8d5566fc80b46a508fc5d63",
+            "file": "43d7ee5f70b6f032a27a.jpg"
+          }
+        },
+        {
+          "text": "接显示器的那个呢？",
+          "endpoint": "/api/query",
+          "expected": [
+            "current",
+            "adapter",
+            "right"
+          ],
+          "http_ms": 235.0,
+          "state": "current",
+          "zone": "right",
+          "item_id": "adapter",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "right",
+            "angle": 135.0,
+            "command_id": "sim-3",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认转接头在右区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/11f6856497eb4572845d68db0e03a821.jpg",
+            "captured_at": "2026-11-27T05:46:16.452808+00:00",
+            "source": "demo",
+            "frame_id": 6,
+            "scene_version": 3,
+            "calibration_version": 1,
+            "sha256": "43d7ee5f70b6f032a27aafcd489195d2aec066edf8d5566fc80b46a508fc5d63",
+            "file": "43d7ee5f70b6f032a27a.jpg"
+          }
+        }
+      ],
+      "positions": {
+        "keys": "left",
+        "glasses": "center",
+        "adapter": "right"
+      },
+      "automatic_update_wait_ms": 1375.0,
+      "observed": {
+        "evidence_url": "/media/evidence/11f6856497eb4572845d68db0e03a821.jpg",
+        "captured_at": "2026-11-27T05:46:16.452808+00:00",
+        "source": "demo",
+        "frame_id": 6,
+        "scene_version": 3,
+        "calibration_version": 1,
+        "latency_ms": 46.000000002095476,
+        "observations": [
+          {
+            "item_id": "keys",
+            "status": "visible",
+            "zone": "left",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "glasses",
+            "status": "visible",
+            "zone": "center",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "adapter",
+            "status": "visible",
+            "zone": "right",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "wallet",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "earbuds",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          }
+        ],
+        "sha256": "43d7ee5f70b6f032a27aafcd489195d2aec066edf8d5566fc80b46a508fc5d63",
+        "file": "43d7ee5f70b6f032a27a.jpg"
+      },
+      "passed": true,
+      "elapsed_ms": 2031.0
+    },
+    {
+      "case": "placement-2",
+      "started_at": "2026-11-27T05:46:17.519367+00:00",
+      "queries": [
+        {
+          "text": "我的钥匙在哪里？",
+          "endpoint": "/api/query",
+          "expected": [
+            "current",
+            "keys",
+            "center"
+          ],
+          "http_ms": 94.0,
+          "state": "current",
+          "zone": "center",
+          "item_id": "keys",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "center",
+            "angle": 90.0,
+            "command_id": "sim-4",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认钥匙在中区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/bc2c5416e7684052869303811b91efa7.jpg",
+            "captured_at": "2026-11-27T05:46:18.491169+00:00",
+            "source": "demo",
+            "frame_id": 14,
+            "scene_version": 5,
+            "calibration_version": 1,
+            "sha256": "0171dba2f95550ac37346670e71264fe6de8415f3cc0658182e88aeae27bf8c8",
+            "file": "0171dba2f95550ac3734.jpg"
+          }
+        },
+        {
+          "text": "我的眼镜盒在哪里？",
+          "endpoint": "/api/query",
+          "expected": [
+            "current",
+            "glasses",
+            "right"
+          ],
+          "http_ms": 234.0,
+          "state": "current",
+          "zone": "right",
+          "item_id": "glasses",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "right",
+            "angle": 135.0,
+            "command_id": "sim-5",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认眼镜盒在右区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/bc2c5416e7684052869303811b91efa7.jpg",
+            "captured_at": "2026-11-27T05:46:18.491169+00:00",
+            "source": "demo",
+            "frame_id": 14,
+            "scene_version": 5,
+            "calibration_version": 1,
+            "sha256": "0171dba2f95550ac37346670e71264fe6de8415f3cc0658182e88aeae27bf8c8",
+            "file": "0171dba2f95550ac3734.jpg"
+          }
+        },
+        {
+          "text": "接显示器的那个呢？",
+          "endpoint": "/api/query",
+          "expected": [
+            "current",
+            "adapter",
+            "left"
+          ],
+          "http_ms": 250.0,
+          "state": "current",
+          "zone": "left",
+          "item_id": "adapter",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "left",
+            "angle": 45.0,
+            "command_id": "sim-6",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认转接头在左区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/bc2c5416e7684052869303811b91efa7.jpg",
+            "captured_at": "2026-11-27T05:46:18.491169+00:00",
+            "source": "demo",
+            "frame_id": 14,
+            "scene_version": 5,
+            "calibration_version": 1,
+            "sha256": "0171dba2f95550ac37346670e71264fe6de8415f3cc0658182e88aeae27bf8c8",
+            "file": "0171dba2f95550ac3734.jpg"
+          }
+        }
+      ],
+      "positions": {
+        "keys": "center",
+        "glasses": "right",
+        "adapter": "left"
+      },
+      "automatic_update_wait_ms": 1344.0,
+      "observed": {
+        "evidence_url": "/media/evidence/bc2c5416e7684052869303811b91efa7.jpg",
+        "captured_at": "2026-11-27T05:46:18.491169+00:00",
+        "source": "demo",
+        "frame_id": 14,
+        "scene_version": 5,
+        "calibration_version": 1,
+        "latency_ms": 47.0000000204891,
+        "observations": [
+          {
+            "item_id": "keys",
+            "status": "visible",
+            "zone": "center",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "glasses",
+            "status": "visible",
+            "zone": "right",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "adapter",
+            "status": "visible",
+            "zone": "left",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "wallet",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "earbuds",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          }
+        ],
+        "sha256": "0171dba2f95550ac37346670e71264fe6de8415f3cc0658182e88aeae27bf8c8",
+        "file": "0171dba2f95550ac3734.jpg"
+      },
+      "passed": true,
+      "elapsed_ms": 2078.0
+    },
+    {
+      "case": "placement-3",
+      "started_at": "2026-11-27T05:46:19.605667+00:00",
+      "queries": [
+        {
+          "text": "我的钥匙在哪里？",
+          "endpoint": "/api/query",
+          "expected": [
+            "current",
+            "keys",
+            "right"
+          ],
+          "http_ms": 125.0,
+          "state": "current",
+          "zone": "right",
+          "item_id": "keys",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "right",
+            "angle": 135.0,
+            "command_id": "sim-7",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认钥匙在右区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/7acf55c7559f414abbcec0be1ecc2211.jpg",
+            "captured_at": "2026-11-27T05:46:20.575043+00:00",
+            "source": "demo",
+            "frame_id": 22,
+            "scene_version": 7,
+            "calibration_version": 1,
+            "sha256": "b73e69f1747a75ebbb1a07720a10d2057c06937253ea9f11960a0da94e8707ee",
+            "file": "b73e69f1747a75ebbb1a.jpg"
+          }
+        },
+        {
+          "text": "我的眼镜盒在哪里？",
+          "endpoint": "/api/query",
+          "expected": [
+            "current",
+            "glasses",
+            "left"
+          ],
+          "http_ms": 203.0,
+          "state": "current",
+          "zone": "left",
+          "item_id": "glasses",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "left",
+            "angle": 45.0,
+            "command_id": "sim-8",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认眼镜盒在左区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/7acf55c7559f414abbcec0be1ecc2211.jpg",
+            "captured_at": "2026-11-27T05:46:20.575043+00:00",
+            "source": "demo",
+            "frame_id": 22,
+            "scene_version": 7,
+            "calibration_version": 1,
+            "sha256": "b73e69f1747a75ebbb1a07720a10d2057c06937253ea9f11960a0da94e8707ee",
+            "file": "b73e69f1747a75ebbb1a.jpg"
+          }
+        },
+        {
+          "text": "接显示器的那个呢？",
+          "endpoint": "/api/query",
+          "expected": [
+            "current",
+            "adapter",
+            "center"
+          ],
+          "http_ms": 187.0,
+          "state": "current",
+          "zone": "center",
+          "item_id": "adapter",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "center",
+            "angle": 90.0,
+            "command_id": "sim-9",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认转接头在中区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/7acf55c7559f414abbcec0be1ecc2211.jpg",
+            "captured_at": "2026-11-27T05:46:20.575043+00:00",
+            "source": "demo",
+            "frame_id": 22,
+            "scene_version": 7,
+            "calibration_version": 1,
+            "sha256": "b73e69f1747a75ebbb1a07720a10d2057c06937253ea9f11960a0da94e8707ee",
+            "file": "b73e69f1747a75ebbb1a.jpg"
+          }
+        }
+      ],
+      "positions": {
+        "keys": "right",
+        "glasses": "left",
+        "adapter": "center"
+      },
+      "automatic_update_wait_ms": 1344.0,
+      "observed": {
+        "evidence_url": "/media/evidence/7acf55c7559f414abbcec0be1ecc2211.jpg",
+        "captured_at": "2026-11-27T05:46:20.575043+00:00",
+        "source": "demo",
+        "frame_id": 22,
+        "scene_version": 7,
+        "calibration_version": 1,
+        "latency_ms": 31.000000017229468,
+        "observations": [
+          {
+            "item_id": "keys",
+            "status": "visible",
+            "zone": "right",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "glasses",
+            "status": "visible",
+            "zone": "left",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "adapter",
+            "status": "visible",
+            "zone": "center",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "wallet",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "earbuds",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          }
+        ],
+        "sha256": "b73e69f1747a75ebbb1a07720a10d2057c06937253ea9f11960a0da94e8707ee",
+        "file": "b73e69f1747a75ebbb1a.jpg"
+      },
+      "passed": true,
+      "elapsed_ms": 2063.0
+    },
+    {
+      "case": "last-seen-under-cover",
+      "started_at": "2026-11-27T05:46:21.660262+00:00",
+      "queries": [
+        {
+          "text": "接显示器的那个呢？",
+          "endpoint": "/api/query",
+          "expected": [
+            "history",
+            "adapter",
+            "center"
+          ],
+          "http_ms": 141.0,
+          "state": "history",
+          "zone": "center",
+          "item_id": "adapter",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "center",
+            "angle": 90.0,
+            "command_id": "sim-10",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "上次确认转接头在中区。指向仅供查找上次位置。",
+          "evidence": {
+            "evidence_url": "/media/evidence/7acf55c7559f414abbcec0be1ecc2211.jpg",
+            "captured_at": "2026-11-27T05:46:20.575043+00:00",
+            "source": "demo",
+            "frame_id": 22,
+            "scene_version": 7,
+            "calibration_version": 1,
+            "sha256": "b73e69f1747a75ebbb1a07720a10d2057c06937253ea9f11960a0da94e8707ee",
+            "file": "b73e69f1747a75ebbb1a.jpg"
+          }
+        },
+        {
+          "text": "最后一次看到转接头是什么时候？",
+          "endpoint": "/api/query",
+          "expected": [
+            "history",
+            "adapter",
+            "center"
+          ],
+          "http_ms": 203.0,
+          "state": "history",
+          "zone": "center",
+          "item_id": "adapter",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "center",
+            "angle": 90.0,
+            "command_id": "sim-11",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "上次确认转接头在中区。指向仅供查找上次位置。最近一次确认时间为 2026-11-27 13:46:20 China Standard Time。",
+          "evidence": {
+            "evidence_url": "/media/evidence/7acf55c7559f414abbcec0be1ecc2211.jpg",
+            "captured_at": "2026-11-27T05:46:20.575043+00:00",
+            "source": "demo",
+            "frame_id": 22,
+            "scene_version": 7,
+            "calibration_version": 1,
+            "sha256": "b73e69f1747a75ebbb1a07720a10d2057c06937253ea9f11960a0da94e8707ee",
+            "file": "b73e69f1747a75ebbb1a.jpg"
+          }
+        }
+      ],
+      "positions": {
+        "adapter": "hidden"
+      },
+      "automatic_update_wait_ms": 1344.0,
+      "observed": {
+        "evidence_url": "/media/evidence/f19e28c596f64216993cc75c238f7954.jpg",
+        "captured_at": "2026-11-27T05:46:22.675411+00:00",
+        "source": "demo",
+        "frame_id": 30,
+        "scene_version": 9,
+        "calibration_version": 1,
+        "latency_ms": 32.00000000651926,
+        "observations": [
+          {
+            "item_id": "keys",
+            "status": "visible",
+            "zone": "right",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "glasses",
+            "status": "visible",
+            "zone": "left",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "adapter",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "wallet",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "earbuds",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          }
+        ],
+        "sha256": "302edfd972d5dac74f0052682f812ea9058ffa8fa63c5ae5673da24fb0a5d944",
+        "file": "302edfd972d5dac74f00.jpg"
+      },
+      "passed": true,
+      "elapsed_ms": 1812.0
+    },
+    {
+      "case": "uncover-and-recheck",
+      "started_at": "2026-11-27T05:46:23.471748+00:00",
+      "queries": [
+        {
+          "text": "接显示器的那个呢？",
+          "endpoint": "/api/recheck",
+          "expected": [
+            "current",
+            "adapter",
+            "left"
+          ],
+          "http_ms": 1234.0,
+          "state": "current",
+          "zone": "left",
+          "item_id": "adapter",
+          "action": {
+            "ok": true,
+            "mode": "sim",
+            "zone": "left",
+            "angle": 45.0,
+            "command_id": "sim-12",
+            "detail": "模拟执行器已确认"
+          },
+          "message": "当前画面确认转接头在左区。",
+          "evidence": {
+            "evidence_url": "/media/evidence/efac8d1c212a4878ba0f01a9ceb3fb24.jpg",
+            "captured_at": "2026-11-27T05:46:25.710001+00:00",
+            "source": "demo",
+            "frame_id": 42,
+            "scene_version": 11,
+            "calibration_version": 1,
+            "sha256": "873f4f33b03a0a48369bc23ccdb2b6bbbf4c7e0e76041e022346a85fa7f899ed",
+            "file": "873f4f33b03a0a48369b.jpg"
+          }
+        }
+      ],
+      "positions": {
+        "keys": "hidden",
+        "glasses": "hidden",
+        "adapter": "left"
+      },
+      "automatic_update_wait_ms": 1250.0,
+      "observed": {
+        "evidence_url": "/media/evidence/c450d756b11546228dd10be86f6e5f70.jpg",
+        "captured_at": "2026-11-27T05:46:24.455708+00:00",
+        "source": "demo",
+        "frame_id": 37,
+        "scene_version": 11,
+        "calibration_version": 1,
+        "latency_ms": 30.999999988125637,
+        "observations": [
+          {
+            "item_id": "keys",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "glasses",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "adapter",
+            "status": "visible",
+            "zone": "left",
+            "reason": "回放参考图与当前色块匹配"
+          },
+          {
+            "item_id": "wallet",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "earbuds",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          }
+        ],
+        "sha256": "873f4f33b03a0a48369bc23ccdb2b6bbbf4c7e0e76041e022346a85fa7f899ed",
+        "file": "873f4f33b03a0a48369b.jpg"
+      },
+      "passed": true,
+      "elapsed_ms": 2578.0
+    },
+    {
+      "case": "duplicate-visible-object",
+      "started_at": "2026-11-27T05:46:26.056762+00:00",
+      "queries": [
+        {
+          "text": "接显示器的那个呢？",
+          "endpoint": "/api/query",
+          "expected": [
+            "uncertain",
+            "adapter",
+            null
+          ],
+          "http_ms": 187.0,
+          "state": "uncertain",
+          "zone": null,
+          "item_id": "adapter",
+          "action": {},
+          "message": "回放画面出现多个同色候选",
+          "evidence": {
+            "evidence_url": "/media/evidence/18d7f22493744bd58d1101ad6c3c11c8.jpg",
+            "captured_at": "2026-11-27T05:46:27.001185+00:00",
+            "source": "demo",
+            "frame_id": 47,
+            "scene_version": 13,
+            "calibration_version": 1
+          }
+        }
+      ],
+      "positions": {
+        "adapter": "duplicate"
+      },
+      "automatic_update_wait_ms": 1218.0,
+      "observed": {
+        "evidence_url": "/media/evidence/18d7f22493744bd58d1101ad6c3c11c8.jpg",
+        "captured_at": "2026-11-27T05:46:27.001185+00:00",
+        "source": "demo",
+        "frame_id": 47,
+        "scene_version": 13,
+        "calibration_version": 1,
+        "latency_ms": 32.00000000651926,
+        "observations": [
+          {
+            "item_id": "keys",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "glasses",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "adapter",
+            "status": "uncertain",
+            "zone": null,
+            "reason": "回放画面出现多个同色候选"
+          },
+          {
+            "item_id": "wallet",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          },
+          {
+            "item_id": "earbuds",
+            "status": "absent",
+            "zone": null,
+            "reason": "回放画面未见对应色块"
+          }
+        ],
+        "sha256": "fc3afb077ff6394712cef329a50c06fbae5e6c46f030049f847e500b1ee90c46",
+        "file": "fc3afb077ff6394712ce.jpg"
+      },
+      "passed": true,
+      "elapsed_ms": 1453.0
+    },
+    {
+      "case": "registered-never-seen",
+      "started_at": "2026-11-27T05:46:27.504147+00:00",
+      "queries": [
+        {
+          "text": "我的钱包在哪里？",
+          "endpoint": "/api/query",
+          "expected": [
+            "none",
+            "wallet",
+            null
+          ],
+          "http_ms": 266.0,
+          "state": "none",
+          "zone": null,
+          "item_id": "wallet",
+          "action": {},
+          "message": "尚无钱包的可靠位置记录。",
+          "evidence": {
+            "evidence_url": null,
+            "captured_at": null,
+            "source": null,
+            "frame_id": null,
+            "scene_version": null,
+            "calibration_version": null
+          }
+        }
+      ],
+      "passed": true,
+      "elapsed_ms": 266.0
+    },
+    {
+      "case": "found",
+      "started_at": "2026-11-27T05:46:27.771733+00:00",
+      "queries": [],
+      "response": {
+        "message": "本次查找已结束",
+        "action": {
+          "ok": true,
+          "mode": "sim",
+          "zone": "idle",
+          "angle": 90.0,
+          "command_id": "sim-13",
+          "detail": "模拟执行器已确认"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 16.0
+    }
+  ],
+  "adapter_reference_files": [
+    "adapter-reference-1.jpg",
+    "adapter-reference-2.jpg",
+    "adapter-reference-3.jpg",
+    "adapter-reference-4.jpg",
+    "adapter-reference-5.jpg"
+  ],
+  "passed": true,
+  "finished_at": "2026-11-27T05:46:27.819704+00:00"
+}

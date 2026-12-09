@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ReFind">
+  <title>ReFind · 寻物控制台</title>
+  <link rel="manifest" href="/static/ipad.webmanifest">
+  <link rel="icon" href="/static/ipad-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/ipad-icon.png">
+  <link rel="stylesheet" href="/static/ipad.css">
+  <script src="/static/ipad.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 7-7"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M5 10v10h14V10m-9 10v-5h4v5"/></symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24"><path d="M4 9V4h5m11 5V4h-5M4 15v5h5m11-5v5h-5M7 12h10"/></symbol>
+    <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <a class="skip" href="#control">跳到操作区</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><div class="brand-icon"><svg aria-hidden="true"><use href="#icon-logo"/></svg></div><div><strong>ReFind<span>.</span></strong><small>寻物控制台</small></div></div>
+      <div class="header-status"><span id="app-mode" class="pill" hidden></span><span id="connection" class="pill connection" data-tone="waiting"><i></i><span>正在连接</span></span></div>
+    </div>
+  </header>
+
+  <main class="wrap" id="control">
+    <section class="pair-panel" id="pair-panel" hidden aria-labelledby="pair-title">
+      <div class="brand-icon"><svg aria-hidden="true"><use href="#icon-logo"/></svg></div>
+      <h1 id="pair-title">连接 ReFind</h1>
+      <p>输入电脑上显示的配对码，或用 iPad 打开电脑提供的配对链接。</p>
+      <form id="pair-form">
+        <label for="pair-token">配对码</label>
+        <div class="pair-entry"><input id="pair-token" name="token" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" required><button class="action-primary" id="pair-button" type="submit">配对</button></div>
+      </form>
+      <p id="pair-error" class="inline-error" role="alert" hidden></p>
+    </section>
+    <section class="pair-panel" id="loading-panel" aria-live="polite">
+      <h1>正在连接 ReFind</h1>
+      <p id="loading-message">正在确认这台 iPad 的连接状态。</p>
+      <button class="action-secondary" id="retry-connection" type="button" hidden>重新连接</button>
+    </section>
+    <div id="dashboard" hidden>
+      <header class="heading">
+        <div><h1>移动寻物</h1><p id="mission" role="status" aria-atomic="true"><strong id="mission-state">等待状态</strong><span id="mission-message"></span></p></div>
+        <span id="current-waypoint" class="heading-location" hidden></span>
+      </header>
+
+      <div class="workspace">
+        <section class="panel map-panel" aria-labelledby="map-title">
+          <div class="panel-header"><h2 id="map-title"><svg aria-hidden="true"><use href="#icon-map"/></svg>场地地图</h2><span class="pill" id="localization">等待定位</span></div>
+          <div class="map-stage">
+            <svg id="map" viewBox="0 0 720 422" role="img" aria-labelledby="map-svg-title map-description">
+              <title id="map-svg-title">小车位置与巡查路线</title>
+              <desc id="map-description">等待地图</desc>
+              <defs>
+                <pattern id="terrain-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 H 0 V 24"/></pattern>
+                <marker id="direction-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1 1 L 5 3.5 L 1 6"/></marker>
+              </defs>
+              <rect class="terrain" width="720" height="422"/>
+              <rect width="720" height="422" fill="url(#terrain-grid)"/>
+              <g id="map-edges" aria-hidden="true"></g>
+              <g id="map-route" aria-hidden="true"></g>
+              <g id="map-places" aria-hidden="true"></g>
+              <g id="map-robot" aria-hidden="true"></g>
+              <g id="map-scale" aria-hidden="true"></g>
+            </svg>
+            <p id="map-empty" class="map-empty">等待场地地图</p>
+          </div>
+          <div class="map-foot">
+            <ul class="legend" aria-label="地图图例">
+              <li><i class="legend-route" aria-hidden="true"></i>计划路线</li>
+              <li><i class="legend-seen" aria-hidden="true"></i>已观察</li>
+              <li><i class="legend-home" aria-hidden="true"></i>归位点</li>
+              <li class="blocked-legend" id="blocked-legend" hidden><i aria-hidden="true"></i>阻塞</li>
+            </ul>
+            <span id="map-position" class="map-position"></span>
+          </div>
+        </section>
+
+        <section class="panel command-panel" aria-labelledby="command-title">
+          <div class="panel-header"><h2 id="command-title"><svg aria-hidden="true"><use href="#icon-search"/></svg>寻找物品</h2></div>
+          <form id="find-form" class="find-form">
+            <label for="query">告诉小车要找什么</label>
+            <textarea id="query" name="text" rows="2" placeholder="帮我找钥匙和眼镜" maxlength="500"></textarea>
+            <div id="catalog" class="catalog" aria-label="已登记物品" hidden></div>
+            <button class="action-primary find-button" id="find-button" type="submit" disabled>开始寻找<svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </form>
+          <div class="move-actions">
+            <button class="action-secondary" id="survey-button" type="button" disabled><svg aria-hidden="true"><use href="#icon-scan"/></svg>建图巡查</button>
+            <button class="action-secondary" id="return-button" type="button" disabled><svg aria-hidden="true"><use href="#icon-home"/></svg>返回归位</button>
+          </div>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="panel-header"><h2 id="result-title">寻物结果</h2><span id="target-count" class="pill" hidden></span></div>
+          <p id="no-targets" class="no-targets">发起寻物后，可以在这里查看结果和照片。</p>
+          <ul id="targets" class="targets" hidden></ul>
+        </section>
+
+        <section class="panel camera-panel" aria-labelledby="camera-title">
+          <div class="panel-header"><h2 id="camera-title"><svg aria-hidden="true"><use href="#icon-camera"/></svg>车载视角</h2><span id="camera-state" class="pill">等待画面</span></div>
+          <div class="camera-stage">
+            <div class="camera-empty" id="camera-empty"><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>等待小车拍摄画面</span></div>
+            <img id="latest-frame" alt="小车最近一次拍摄的画面" hidden>
+            <button class="frame-expand" id="expand-frame" type="button" aria-label="放大车载画面" hidden><svg aria-hidden="true"><use href="#icon-expand"/></svg></button>
+          </div>
+        </section>
+      </div>
+      <footer class="control-dock"><div class="wrap dock-inner"><p id="command-note" role="status" aria-live="polite"></p><button class="stop-button" id="stop-button" type="button" disabled><svg aria-hidden="true"><use href="#icon-stop"/></svg>停车</button></div></footer>
+    </div>
+  </main>
+  <dialog id="evidence-dialog" aria-labelledby="evidence-title">
+    <div class="evidence-head"><h2 id="evidence-title">观察证据</h2><div class="evidence-actions"><button class="stop-button" id="evidence-stop" type="button" disabled><svg aria-hidden="true"><use href="#icon-stop"/></svg>停车</button><button class="action-secondary" id="close-evidence" type="button" aria-label="关闭照片"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div></div>
+    <img id="evidence-image" alt="观察证据照片">
+    <p id="evidence-caption"></p>
+  </dialog>
+</body>
+</html>

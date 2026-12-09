@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>纸巾绕障演示 · ReFind</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/control.css">
+  <link rel="stylesheet" href="/static/ipad-demo.css?v=2">
+  <link rel="stylesheet" href="/static/ipad-workbench.css?v=rc1">
+  <script src="/static/i18n.js?v=rc1" defer></script>
+  <script defer src="/static/ipad-demo.js?v=release-rc1"></script>
+</head>
+<body class="control-page demo-page">
+  <a class="skip" href="#demo-main">跳至演示</a>
+  <header class="control-header">
+    <a class="brand" href="/control"><span class="brandmark" aria-hidden="true"><i></i></span><b>ReFind<span>.</span></b></a>
+    <nav aria-label="工作台导航"><a href="/control">寻物工作台</a><a href="/demo" aria-current="page">场景演示</a><a href="/workspace#items" data-local-only hidden>物品档案</a><a href="/bluetooth" data-local-only hidden>设备调试</a></nav>
+    <button id="stop" class="stop-button" type="button">停车</button>
+  </header>
+  <main id="demo-main">
+    <h1>绕过纸巾，找到耳机盒</h1>
+    <p class="intro">车头朝向蓝色纸巾包，把白色耳机盒放在纸巾后方，左侧留出绕行空间。</p>
+    <div class="demo-layout">
+      <figure>
+        <div class="camera"><img id="frame" alt="车头摄像头实时画面" hidden><div id="camera-note" class="demo-camera-note"><span class="viewfinder" aria-hidden="true"></span><strong id="demo-camera-label">正在等待车载相机</strong><span>收到新帧后会自动显示画面。</span></div></div>
+        <figcaption><strong>车头画面</strong><span id="distance">正在读取超声波</span></figcaption>
+      </figure>
+      <div class="demo-controls">
+        <section aria-labelledby="boundary-title">
+          <h2 id="boundary-title">手动调试</h2>
+          <div class="actions" id="drive" aria-label="短步驾驶">
+            <button type="button" class="secondary" data-dir="forward" disabled>前进</button>
+            <button type="button" class="secondary" data-dir="backward" disabled>后退</button>
+            <button type="button" class="secondary" data-dir="left" disabled>左转</button>
+            <button type="button" class="secondary" data-dir="right" disabled>右转</button>
+          </div>
+          <label class="confirm"><input type="checkbox" id="mark" disabled>我确认已闭合（可选）</label>
+          <p id="manual-feedback" role="status"></p>
+        </section>
+        <section aria-labelledby="run-title">
+          <h2 id="run-title">演示路线</h2>
+          <ol id="stages"><li>直行接近纸巾包，到 15 cm 停车</li><li>左转约 90°，侧向行驶 2.6 秒，再右转约 90°，向前绕过纸巾</li><li>原地顺时针扫描，每次右转后停车识别，看到白色耳机盒后对准</li><li>沿耳机盒方向前进。超声波测到 15 cm 内立即停车，复核距离后鸣响。</li></ol>
+          <label class="confirm"><input type="checkbox" id="ready">小车已按场景摆好，左侧通道畅通，我会看护桌沿。</label>
+          <button id="start" class="primary" disabled>开始演示</button>
+          <p id="progress" role="status" aria-live="polite"></p>
+        </section>
+        <p id="error" role="alert"></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

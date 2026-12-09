@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ef">
+  <title>移动寻物 · ReFind</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/mobile.css">
+  <script src="/static/mobile.js" defer></script>
+</head>
+<body class="mobile-page">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18m6-18v18"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M5.5 17.5 10 12l4 2 5-7"/><circle cx="5" cy="18" r="2"/><circle cx="20" cy="6" r="2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8m-8 4h8m-8 4h4"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+  </svg>
+  <a class="skip" href="#mobile-main">跳到操作区</a>
+  <header class="mobile-topbar">
+    <div class="mobile-topbar-content">
+      <a class="brand" href="/" aria-label="ReFind 主页"><span class="brandmark" aria-hidden="true"><i></i></span><b>ReFind<span>.</span></b></a>
+      <a class="mobile-back" href="/"><svg aria-hidden="true"><use href="#i-back"/></svg>桌面寻物工作台</a>
+      <a class="mobile-back" href="/ipad"><svg aria-hidden="true"><use href="#i-grid"/></svg>iPad 控制台</a>
+    </div>
+  </header>
+  <main id="mobile-main" class="mobile-main">
+    <header class="mobile-heading">
+      <h1>移动寻物</h1>
+      <div class="mobile-heading-actions">
+        <span class="badge neutral" id="mobile-mode">连接中</span>
+        <button class="mobile-stop" id="mobile-stop" type="button" disabled><svg aria-hidden="true"><use href="#i-stop"/></svg>停车</button>
+      </div>
+    </header>
+    <div class="mobile-status" id="mobile-status" role="status" aria-atomic="true">
+      <span class="mobile-status-dot" aria-hidden="true"></span>
+      <strong id="mobile-state">连接中</strong>
+      <span id="mobile-message">正在读取小车状态。</span>
+    </div>
+    <div class="mobile-workspace">
+      <section class="panel mobile-map-panel" aria-labelledby="mobile-map-heading">
+        <div class="panel-head">
+          <h2 id="mobile-map-heading"><svg aria-hidden="true"><use href="#i-grid"/></svg>场地地图</h2>
+          <span class="badge neutral" id="mobile-localization">等待定位</span>
+        </div>
+        <div class="mobile-map-stage">
+          <svg class="mobile-map" id="mobile-map" viewBox="0 0 800 455" role="img" aria-labelledby="mobile-map-title mobile-map-description">
+            <title id="mobile-map-title">车辆与规划路线</title>
+            <desc id="mobile-map-description">正在加载场地地图。</desc>
+            <defs>
+              <pattern id="mobile-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 H 0 V 24" fill="none" stroke="#dbe3d3" stroke-width="1"/></pattern>
+              <marker id="mobile-edge-arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1 1 L 6 4 L 1 7" fill="none" stroke="#8c9c85" stroke-width="1.5"/></marker>
+            </defs>
+            <rect width="800" height="455" fill="url(#mobile-grid)"/>
+            <g id="mobile-map-edges" aria-hidden="true"></g>
+            <g id="mobile-map-route" aria-hidden="true"></g>
+            <g id="mobile-map-points" aria-hidden="true"></g>
+            <g id="mobile-map-robot" aria-hidden="true"></g>
+            <g id="mobile-map-scale" aria-hidden="true"></g>
+          </svg>
+          <p class="mobile-no-map" id="mobile-no-map">等待场地地图</p>
+        </div>
+        <div class="mobile-map-foot">
+          <ul class="mobile-legend" aria-label="地图图例">
+            <li><span class="legend-route" aria-hidden="true"></span>计划路线</li>
+            <li><span class="legend-visited" aria-hidden="true"></span>已观察</li>
+            <li><span class="legend-home" aria-hidden="true"></span>归位点</li>
+            <li id="mobile-blocked-legend" hidden><span class="legend-blocked" aria-hidden="true"></span>阻塞路段</li>
+          </ul>
+          <dl class="mobile-map-meta"><div><dt>位置</dt><dd id="mobile-position">—</dd></div><div><dt>车头</dt><dd id="mobile-heading-value">—</dd></div></dl>
+        </div>
+        <details class="mobile-road-details" id="mobile-road-details" hidden>
+          <summary>路段通行状态</summary>
+          <div class="mobile-road-inner">
+            <label for="mobile-road-select">行驶方向</label>
+            <select id="mobile-road-select"></select>
+            <button id="mobile-road-toggle" class="secondary" type="button" disabled>标记阻塞</button>
+          </div>
+          <p class="mobile-command-error" id="mobile-road-error" role="alert" hidden></p>
+        </details>
+      </section>
+      <section class="panel mobile-command-panel" aria-labelledby="mobile-command-heading">
+        <div class="panel-head"><h2 id="mobile-command-heading"><svg aria-hidden="true"><use href="#i-route"/></svg>行动指令</h2></div>
+        <div class="mobile-command-inner">
+          <div class="mobile-movement-actions">
+            <button class="secondary" id="mobile-survey" type="button" disabled><svg aria-hidden="true"><use href="#i-grid"/></svg>建图巡查</button>
+            <button class="secondary" id="mobile-return" type="button" disabled><svg aria-hidden="true"><use href="#i-home"/></svg>返回归位</button>
+          </div>
+          <form id="mobile-find-form">
+            <label for="mobile-query">要找的物品</label>
+            <textarea id="mobile-query" name="text" rows="2" maxlength="500" placeholder="例如，帮我找钥匙和眼镜" required></textarea>
+            <button class="primary" id="mobile-find" type="submit" disabled><svg aria-hidden="true"><use href="#i-search"/></svg>开始寻物</button>
+          </form>
+          <p class="mobile-command-error" id="mobile-command-error" role="alert" hidden></p>
+        </div>
+      </section>
+      <section class="panel mobile-target-panel" aria-labelledby="mobile-target-heading">
+        <div class="panel-head"><h2 id="mobile-target-heading"><svg aria-hidden="true"><use href="#i-note"/></svg>寻物结果</h2><span class="badge neutral" id="mobile-target-count" hidden></span></div>
+        <p class="mobile-empty" id="mobile-no-targets">发起寻物后，这里会显示各个物品的状态和观察证据。</p>
+        <ul class="mobile-targets" id="mobile-targets" hidden></ul>
+      </section>
+      <section class="panel mobile-camera-panel" aria-labelledby="mobile-camera-heading">
+        <div class="panel-head"><h2 id="mobile-camera-heading"><svg aria-hidden="true"><use href="#i-camera"/></svg>车载视角</h2><span class="badge neutral" id="mobile-camera-state">等待画面</span></div>
+        <div class="mobile-camera-stage">
+          <img id="mobile-frame" alt="车载摄像头最近一次观察的画面" hidden>
+          <p id="mobile-no-frame">等待车载摄像头画面</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

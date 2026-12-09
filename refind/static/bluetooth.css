@@ -1,0 +1,258 @@
+.bluetooth-wrap {
+  width: min(100% - 48px, 1100px);
+  margin-inline: auto;
+}
+
+.bluetooth-topbar {
+  background: #e8ebe1;
+  border-bottom: 1px solid var(--line);
+}
+
+.bluetooth-topbar-inner,
+.bluetooth-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.bluetooth-topbar-inner {
+  min-height: 64px;
+}
+
+.bluetooth-topbar .brand {
+  margin: 0;
+}
+
+.bluetooth-topbar .brand b {
+  display: inline;
+  font-size: 26px;
+}
+
+.bluetooth-main {
+  margin: 0 auto;
+  padding: 30px 0 42px;
+}
+
+.bluetooth-heading {
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.bluetooth-heading h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.bluetooth-heading p {
+  margin: 0;
+}
+
+.bluetooth-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.bluetooth-gate {
+  margin: 0 0 20px;
+}
+
+.bluetooth-gate[data-ready="true"] {
+  background: #edf3e3;
+  border-color: #cbd9ba;
+  color: #36543a;
+}
+
+.bluetooth-pad {
+  display: grid;
+  grid-template-areas: ". forward ." "left stop right" ". backward .";
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 322px;
+  margin: 0 auto 14px;
+}
+
+.bluetooth-pad button {
+  min-height: 56px;
+  padding: 5px 4px;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.bluetooth-pad button:disabled,
+.bluetooth-pad button[aria-disabled="true"] {
+  background: #eff0ea;
+  border-color: var(--line);
+  color: var(--sub);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.bluetooth-pad button:not(:disabled)[aria-disabled="false"]:active {
+  background: #dfebcc;
+}
+
+.bluetooth-pad [data-direction="forward"] { grid-area: forward; }
+.bluetooth-pad [data-direction="left"] { grid-area: left; }
+.bluetooth-pad [data-direction="right"] { grid-area: right; }
+.bluetooth-pad [data-direction="backward"] { grid-area: backward; }
+.bluetooth-pad [data-direction="left"] svg { transform: rotate(-90deg); }
+.bluetooth-pad [data-direction="right"] svg { transform: rotate(90deg); }
+.bluetooth-pad [data-direction="backward"] svg { transform: rotate(180deg); }
+
+.bluetooth-pad .bluetooth-stop {
+  grid-area: stop;
+  background: #f7e7df;
+  border-color: #d9b4a3;
+  color: #763c29;
+}
+
+.bluetooth-pad .bluetooth-stop:not(:disabled):hover {
+  background: #f1dacf;
+}
+
+.bluetooth-pad .bluetooth-stop:not(:disabled):active {
+  background: #eacabd;
+}
+
+.bluetooth-pulse-help {
+  text-align: center;
+}
+
+.bluetooth-result {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin: 0;
+  min-height: 2.1rem;
+  font-size: .8125rem;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+
+.bluetooth-result[data-tone="success"] { color: var(--green); }
+.bluetooth-result[data-tone="error"] { color: #80451f; }
+
+.bluetooth-telemetry {
+  margin: 0;
+}
+
+.bluetooth-telemetry > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: .875rem;
+}
+
+.bluetooth-telemetry dt {
+  color: var(--sub);
+}
+
+.bluetooth-telemetry dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.bluetooth-device-detail {
+  margin: 5px 0 14px;
+  overflow-wrap: anywhere;
+}
+
+.bluetooth-device-detail:empty {
+  display: none;
+}
+
+.bluetooth-peripherals {
+  min-width: 0;
+  margin: 16px 0;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.bluetooth-peripherals legend {
+  padding: 0 8px 0 0;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.bluetooth-peripheral-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bluetooth-peripheral-buttons button {
+  min-height: 44px;
+}
+
+.bluetooth-peripheral-buttons button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.bluetooth-peripherals .help {
+  margin-bottom: 0;
+}
+
+.bluetooth-setup {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: .8125rem;
+}
+
+.bluetooth-setup summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--deep);
+}
+
+.bluetooth-setup p {
+  margin: 9px 0;
+}
+
+.bluetooth-setup pre {
+  margin: 0;
+  padding: 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 670px) {
+  .bluetooth-wrap {
+    width: calc(100% - 24px);
+  }
+
+  .bluetooth-main {
+    padding-block: 20px 35px;
+  }
+
+  .bluetooth-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bluetooth-heading h1 {
+    font-size: 1.75rem;
+  }
+
+  .bluetooth-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

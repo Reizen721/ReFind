@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ef">
+  <title>蓝牙运动调试 · ReFind</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/bluetooth.css">
+  <script src="/static/bluetooth.js" defer></script>
+</head>
+<body class="bluetooth-page">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bt-radio" viewBox="0 0 24 24"><path d="m6 7 12 10-6 5V2l6 5L6 17"/></symbol>
+    <symbol id="bt-arrow" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+    <symbol id="bt-stop-icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="bt-control" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></symbol>
+    <symbol id="bt-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+  </svg>
+  <a class="skip" href="#bluetooth-main">跳至操作区</a>
+  <header class="bluetooth-topbar">
+    <div class="bluetooth-wrap bluetooth-topbar-inner">
+      <a class="brand" href="/" aria-label="ReFind 工作台"><span class="brandmark" aria-hidden="true"><i></i></span><b>ReFind<span>.</span></b></a>
+      <a class="text-link" href="/"><svg aria-hidden="true"><use href="#bt-back"/></svg>返回工作台</a>
+    </div>
+  </header>
+  <main id="bluetooth-main" class="bluetooth-wrap bluetooth-main">
+    <header class="bluetooth-heading">
+      <h1>蓝牙运动调试</h1>
+      <p id="bt-connection-status" class="badge neutral" role="status">读取连接中</p>
+    </header>
+    <div class="bluetooth-workspace">
+      <section class="panel" aria-labelledby="bt-motion-heading">
+        <div class="panel-head">
+          <h2 id="bt-motion-heading"><svg aria-hidden="true"><use href="#bt-control"/></svg>轮组控制</h2>
+        </div>
+        <div class="inner bluetooth-motion">
+          <p class="bluetooth-gate notice" id="bt-motion-gate">正在读取轮组状态。</p>
+          <div class="bluetooth-pad" role="group" aria-label="轮组运动控制" aria-describedby="bt-motion-gate bt-pulse-help">
+            <button class="secondary" type="button" data-direction="forward" aria-keyshortcuts="1" disabled><svg aria-hidden="true"><use href="#bt-arrow"/></svg>1 前进</button>
+            <button class="secondary" type="button" data-direction="left" aria-keyshortcuts="3" disabled><svg aria-hidden="true"><use href="#bt-arrow"/></svg>3 左转</button>
+            <button class="secondary bluetooth-stop" type="button" id="bt-stop" aria-keyshortcuts="0" disabled><svg aria-hidden="true"><use href="#bt-stop-icon"/></svg>0 停车</button>
+            <button class="secondary" type="button" data-direction="right" aria-keyshortcuts="4" disabled><svg aria-hidden="true"><use href="#bt-arrow"/></svg>4 右转</button>
+            <button class="secondary" type="button" data-direction="backward" aria-keyshortcuts="2" disabled><svg aria-hidden="true"><use href="#bt-arrow"/></svg>2 后退</button>
+          </div>
+          <p class="help bluetooth-pulse-help" id="bt-pulse-help">点击或按数字键发送一次短脉冲，按住不会重复发送。1 前进 · 2 后退 · 3 左转 · 4 右转 · 0 停车。台架调试时请架空驱动轮。</p>
+          <p id="bt-command-result" class="bluetooth-result" role="status">等待操作。</p>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="bt-device-heading">
+        <div class="panel-head">
+          <h2 id="bt-device-heading"><svg aria-hidden="true"><use href="#bt-radio"/></svg>QTSTEAM 连接</h2>
+        </div>
+        <div class="inner">
+          <dl class="bluetooth-telemetry">
+            <div><dt>连接方式</dt><dd id="bt-transport">—</dd></div>
+            <div><dt>串口 / 波特率</dt><dd class="mono" id="bt-serial">—</dd></div>
+            <div><dt>轮组状态</dt><dd id="bt-lock-state">—</dd></div>
+            <div><dt>前方超声波</dt><dd class="mono" id="bt-range">—</dd></div>
+            <div><dt>固件版本</dt><dd class="mono" id="bt-firmware">—</dd></div>
+            <div><dt>灯状态</dt><dd id="bt-feedback">—</dd></div>
+            <div><dt>扬声器</dt><dd id="bt-speaker">—</dd></div>
+            <div><dt>超声波采样序号</dt><dd class="mono" id="bt-sonar-sequence">—</dd></div>
+          </dl>
+          <p class="help bluetooth-device-detail" id="bt-device-detail"></p>
+          <fieldset class="bluetooth-peripherals" aria-describedby="bt-peripheral-help">
+            <legend>灯与扬声器</legend>
+            <div class="bluetooth-peripheral-buttons">
+              <button class="secondary" type="button" data-peripheral="Y" disabled>待机 · 黄灯</button>
+              <button class="secondary" type="button" data-peripheral="W" disabled>工作 · 蓝灯</button>
+              <button class="secondary" type="button" data-peripheral="F" disabled>找到 · 红灯与提示音</button>
+              <button class="secondary" type="button" data-peripheral="M" disabled>静音</button>
+              <button class="secondary" type="button" data-peripheral="T" disabled>测试提示音</button>
+            </div>
+            <p class="help" id="bt-peripheral-help">等待读取外设固件状态。</p>
+          </fieldset>
+          <details class="bluetooth-setup">
+            <summary>如何连接 QT2595 蓝牙</summary>
+            <p>给 QTSTEAM 与 QT2595 上电。退出当前 ReFind 实例后，在项目目录运行以下命令，通过 BLE 连接 QT2595。</p>
+            <pre><code>.\start.cmd --yahboom --bluetooth QT2595 --ipad</code></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

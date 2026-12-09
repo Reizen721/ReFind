@@ -1,0 +1,14 @@
+{
+  "id": "/ipad",
+  "name": "ReFind 寻物控制台",
+  "short_name": "ReFind",
+  "lang": "zh-CN",
+  "start_url": "/ipad",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f5ef",
+  "theme_color": "#10221f",
+  "icons": [
+    {"src": "/static/ipad-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
